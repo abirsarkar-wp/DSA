@@ -1,34 +1,59 @@
 class Solution {
 public:
     vector<vector<int>> threeSum(vector<int>& nums) {
+
         sort(nums.begin(), nums.end());
-        vector<vector<int>>result;
-        for(int i = 0; i < (int)nums.size() - 1 ; i++){
-            int left  = i+1;
-            int right = (int)nums.size() - 1;
-            while(left < right){
-            if (nums[i] + nums[left] + nums[right] == 0){
-                if(not result.empty()){
-                    if(result.back()[0] !=nums[i] or result.back()[1] !=nums[left] or result.back()[2] != nums[right]) result.push_back({nums[i],nums[left], nums[right]}) ;
-                    left ++ , right -- ;
-                }
-                else{
-                    result.push_back({nums[i],nums[left], nums[right]}) ;
-                    left ++ , right -- ;
-                }
+
+        vector<vector<int>> triplet;
+
+        int n = nums.size();
+
+        if(n < 3) return triplet;
+
+        for(int i = 0; i < n - 2; i++) {
+
+            // Skip duplicate first elements
+            if(i > 0 && nums[i] == nums[i - 1]) {
+                continue;
             }
-            if (nums[i] + nums[left] + nums[right] > 0) right --;
-            if (nums[i] + nums[left] + nums[right] < 0) left ++;
+
+            int left = i + 1;
+            int right = n - 1;
+
+            while(left < right) {
+
+                long long sum = (long long)nums[i] 
+                              + nums[left] + nums[right];
+
+                if(sum < 0) {
+                    left++;
+                }
+
+                else if(sum > 0) {
+                    right--;
+                }
+
+                else {
+                    triplet.push_back({
+                        nums[i], nums[left], nums[right]
+                    });
+
+                    left++;
+                    right--;
+
+                    // Skip duplicate second elements
+                    while(left < right && nums[left] == nums[left - 1]) {
+                        left++;
+                    }
+
+                    // Skip duplicate third elements
+                    while(left < right && nums[right] == nums[right + 1]) {
+                        right--;
+                    }
+                }
             }
         }
-        sort(result.begin(), result.end());
-        vector<vector<int>>ans;
-        for(vector<int> i : result){
-            if(ans.empty()) ans.push_back(i) ;
-            else{
-                if(ans.back()[0] != i[0] or ans.back()[1] != i[1] or ans.back()[2] != i[2]) ans.push_back(i) ;
-            }
-        }
-        return ans ;
+
+        return triplet;
     }
 };
